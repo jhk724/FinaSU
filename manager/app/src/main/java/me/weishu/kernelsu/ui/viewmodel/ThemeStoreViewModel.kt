@@ -321,7 +321,8 @@ class ThemeStoreViewModel : ViewModel() {
     }
 
     private fun buildThemesUrl(token: String): String =
-        if (THEMES_URL.contains('?')) "$THEMES_URL&token=$token" else "$THEMES_URL?token=$token"
+        if (token.isBlank()) THEMES_URL
+        else if (THEMES_URL.contains('?')) "$THEMES_URL&token=$token" else "$THEMES_URL?token=$token"
 
     private fun parseThemes(body: String): List<RemoteTheme> {
         val array = JSONArray(body)
