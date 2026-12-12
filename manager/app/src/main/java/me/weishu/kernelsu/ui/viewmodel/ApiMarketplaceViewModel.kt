@@ -100,7 +100,8 @@ class ApiMarketplaceViewModel : ViewModel() {
     }.getOrDefault(false)
 
     private fun buildUrl(token: String): String =
-        if (MARKETPLACE_URL.contains('?')) "$MARKETPLACE_URL&token=$token" else "$MARKETPLACE_URL?token=$token"
+        if (token.isBlank()) MARKETPLACE_URL
+        else if (MARKETPLACE_URL.contains('?')) "$MARKETPLACE_URL&token=$token" else "$MARKETPLACE_URL?token=$token"
 
     companion object {
         private const val MARKETPLACE_URL = "https://folk.mysqil.com/api/banners"
