@@ -1,7 +1,6 @@
 @file:Suppress("UnstableApiUsage")
 
 import com.google.protobuf.gradle.id
-import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
@@ -25,10 +24,23 @@ val managerVersionCode = rootProject.extra["managerVersionCode"] as Int
 val managerVersionName = rootProject.extra["managerVersionName"] as String
 
 val isPrBuild = project.findProperty("IS_PR_BUILD")?.toString()?.toBoolean() ?: false
-val defaultManagerPackageName = if (isPrBuild) "me.yuki.fina.pr" else "me.yuki.fina"
+val defaultManagerPackageName = if (isPrBuild) "me.yuki.fina.pr" else "com.jhk724.finasu"
 val defaultManagerName = if (isPrBuild) "FinaSU PR" else "FinaSU"
 val managerPackageName = project.findProperty("KSU_PACKAGE_NAME")?.toString() ?: defaultManagerPackageName
 val managerName = project.findProperty("KSU_NAME")?.toString() ?: defaultManagerName
+
+// kauth card-key licensing: the secrets live in manager/kauth.properties and are injected
+// into BuildConfig at build time, so no credential is ever written into a source file.
+val kauthProperties = Properties().apply {
+    val file = rootProject.file("kauth.properties")
+    if (file.isFile) file.reader(Charsets.UTF_8).use { load(it) }
+}
+
+fun kauthValue(key: String, fallback: String = ""): String =
+    kauthProperties.getProperty(key)?.trim()?.takeIf { it.isNotEmpty() } ?: fallback
+
+fun asKotlinString(value: String): String =
+    "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 apksign {
     storeFileProperty = "KEYSTORE_FILE"
@@ -154,28 +166,32 @@ android {
         buildConfigField("boolean", "IS_PR_BUILD", isPrBuild.toString())
         resValue("string", "app_name", managerName)
 
+        buildConfigField(
+            "String",
+            "KAUTH_API_DOMAIN",
+            asKotlinString(kauthValue("apiDomain", "https://api.kauth.cn")),
+        )
+        buildConfigField("String", "KAUTH_PROGRAM_ID", asKotlinString(kauthValue("programId")))
+        buildConfigField(
+            "String",
+            "KAUTH_PROGRAM_SECRET",
+            asKotlinString(kauthValue("programSecret")),
+        )
+        buildConfigField(
+            "String",
+            "KAUTH_MERCHANT_PUBLIC_KEY",
+            asKotlinString(kauthValue("merchantPublicKey")),
+        )
+        buildConfigField("String", "KAUTH_CARDKEY_URL", asKotlinString(kauthValue("cardKeyUrl")))
+
         externalNativeBuild {
             cmake {
                 arguments += "-DANDROID_STL=none"
                 cFlags += baseCFlags + "-std=c2x"
                 cppFlags += baseCppFlags + "-std=c++2b"
 
-                // Online-store credentials, baked into cpp/security.cc. auth.properties is local and
-                // gitignored; without it the token resolves to "" and the store falls back to public.
-                val authProps = Properties()
-                val authFile = rootProject.file("auth.properties")
-                if (authFile.exists()) {
-                    FileInputStream(authFile).use(authProps::load)
-                }
-                val apiToken = authProps.getProperty("api.token", "")
-                val signatureHash = authProps.getProperty("app.signature.hash", "")
-                if (apiToken.isNotEmpty()) {
-                    cppFlags += "-DAPI_TOKEN=$apiToken"
-                }
-                if (signatureHash.isNotEmpty()) {
-                    cppFlags += "-DAPP_SIGNATURE_HASH=$signatureHash"
-                }
-                cppFlags += "-DAPP_PACKAGE_NAME=$managerPackageName"
+                // No online-store credentials and no signing-certificate pinning are compiled in:
+                // the licence/token gate that upstream bakes into cpp/security.cc was removed.
             }
         }
 
