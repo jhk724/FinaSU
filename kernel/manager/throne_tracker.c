@@ -280,7 +280,7 @@ void search_manager(const char *path, int depth, struct list_head *uid_data)
                     pr_info("Found new base.apk at path: %s, matched: %d, trusted: %d\n", candidate_path, matched,
                             matched && match.trusted);
 
-                    if ((matched && match.trusted && match.index >= 0) || strstr(candidate_path, "com.jhk724.finasu")) {
+                    if (matched && match.trusted && match.index >= 0) {
                         crown_manager(candidate_path, uid_data);
 
                         // Manager found, clear APK cache list
