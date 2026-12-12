@@ -448,14 +448,6 @@ bool match_apk_signature(char *path, struct apk_sign_match *match)
 
 bool is_manager_apk(char *path)
 {
-    /* 本人构建：按包名直接认定为管理器（签名校验保留在后面作为兜底） */
-    {
-        char pkg_name[KSU_MAX_PACKAGE_NAME];
-        if (get_pkg_from_apk_path(pkg_name, path) == 0 &&
-            strcmp(pkg_name, "com.jhk724.finasu") == 0) {
-            return true;
-        }
-    }
 #ifdef KSU_MANAGER_PACKAGE
     char pkg[KSU_MAX_PACKAGE_NAME];
     if (get_pkg_from_apk_path(pkg, path) < 0) {
