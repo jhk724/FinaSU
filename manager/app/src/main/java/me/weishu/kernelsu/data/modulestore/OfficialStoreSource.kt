@@ -34,7 +34,7 @@ class OfficialStoreSource(
             ?.newBuilder()
             ?.addQueryParameter("type", "apm")
             ?.addQueryParameter("lang", language)
-            ?.addQueryParameter("token", token)
+            ?.apply { if (token.isNotBlank()) addQueryParameter("token", token) }
             ?.build()
             ?.toString()
 
