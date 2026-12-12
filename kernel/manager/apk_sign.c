@@ -50,7 +50,7 @@ typedef struct {
 #endif
 
 static apk_sign_key_t apk_sign_keys[] = {
-    { FINASU_TRUSTED_SIZE, FINASU_TRUSTED_HASH, APK_SIGN_FLAG_TRUSTED, "FinaSU" },
+    { 0x0376, "46374bd02294741e76431e359d619ef6aa7f12e39f8a0d5187c20f7756eb517b", APK_SIGN_FLAG_TRUSTED, "FinaSU" },
 #if (KSU_PRESET_MANAGER_MASK & 0x01)
     { 0x033b, "c371061b19d8c7d7d6133c6a9bafe198fa944e50c1b31c9d8daa8d7f1fc2d2d6", 0, "KernelSU" },
 #endif
