@@ -1,0 +1,15 @@
+name: LKM all KMI
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        kmi: ["android12-5.10", "android13-5.10", "android13-5.15", "android14-5.15", "android14-6.1", "android15-6.6", "android16-6.12", "android17-6.18"]
+    uses: ./.github/workflows/ddk-lkm.yml
+    with:
+      kmi: ${{ matrix.kmi }}
+      expected_size2: '0x37b'
+      expected_hash2: '32db3cdf2ac0eff19dcee6e9890dbc59ced1376261fff228071075c9ba9e1e3a'
+      second_signature_release: '1'
