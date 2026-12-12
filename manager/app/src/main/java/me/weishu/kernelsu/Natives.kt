@@ -142,12 +142,15 @@ object Natives {
     external fun isDynamicManagerGrantsEnabled(): Boolean
 
     /**
-     * Online-store token. Returns "" when the app package name or signing-certificate hash does not
-     * match the values baked in at build time (see cpp/security.cc and auth.properties).
+     * Online-store token.
+     *
+     * This build carries no licence gate: upstream returned the token from native code only when the
+     * package name and signing-certificate hash matched values baked in at build time, which also
+     * blocked repackaged builds. The accessor is kept so call sites stay unchanged, and the store is
+     * queried as an anonymous client.
      */
-    external fun nativeGetApiToken(context: Context): String
-
-    fun getApiToken(context: Context): String = nativeGetApiToken(context)
+    @Suppress("UNUSED_PARAMETER")
+    fun getApiToken(context: Context): String = ""
 
     private const val NON_ROOT_DEFAULT_PROFILE_KEY = "$"
     private const val NOBODY_UID = 9999
