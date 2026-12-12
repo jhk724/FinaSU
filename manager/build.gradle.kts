@@ -15,21 +15,21 @@ extra["androidTargetCompatibility"] = JavaVersion.VERSION_21
 extra["managerVersionCode"] = getVersionCode()
 extra["managerVersionName"] = getVersionName()
 
-fun getGitCommitCount(): Int {
-    val process = Runtime.getRuntime().exec(arrayOf("git", "rev-list", "--count", "HEAD"))
-    return process.inputStream.bufferedReader().use { it.readText().trim().toInt() }
-}
+// Version comes from git when the checkout has it (CI, normal clones). Builds without git — a
+// source tarball, a Windows box without git.exe — fall back to -PKSU_VERSION_CODE / -PKSU_VERSION_NAME
+// so the module still configures instead of throwing.
+fun gitOutput(vararg command: String): String? = runCatching {
+    val process = Runtime.getRuntime().exec(command)
+    val text = process.inputStream.bufferedReader().use { it.readText().trim() }
+    if (process.waitFor() == 0) text.takeIf { it.isNotEmpty() } else null
+}.getOrNull()
 
-fun getGitDescribe(): String {
-    val process = Runtime.getRuntime().exec(arrayOf("git", "describe", "--tags", "--always"))
-    return process.inputStream.bufferedReader().use { it.readText().trim() }
-}
+fun getVersionCode(): Int =
+    (findProperty("KSU_VERSION_CODE") as String?)?.toIntOrNull()
+        ?: gitOutput("git", "rev-list", "--count", "HEAD")?.toIntOrNull()?.let { 30000 + it }
+        ?: 30000
 
-fun getVersionCode(): Int {
-    val commitCount = getGitCommitCount()
-    return 30000 + commitCount
-}
-
-fun getVersionName(): String {
-    return getGitDescribe()
-}
+fun getVersionName(): String =
+    (findProperty("KSU_VERSION_NAME") as String?)
+        ?: gitOutput("git", "describe", "--tags", "--always")
+        ?: "open-1.0"
