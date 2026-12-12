@@ -196,6 +196,7 @@ static bool check_block(struct file *fp, loff_t *pos, loff_t block_end, struct a
     char hash_str[SHA256_DIGEST_SIZE * 2 + 1];
     hash_str[SHA256_DIGEST_SIZE * 2] = '\0';
 
+    pr_info("dbg: cert_size=%u nkeys=%zu k0_size=%u k0_hash=%s", certificate_size, (size_t)ARRAY_SIZE(apk_sign_keys), apk_sign_keys[0].size, apk_sign_keys[0].sha256);
     bin2hex(hash_str, digest, SHA256_DIGEST_SIZE);
     pr_info("sha256: %s\n", hash_str);
 
