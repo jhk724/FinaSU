@@ -196,7 +196,6 @@ static bool check_block(struct file *fp, loff_t *pos, loff_t block_end, struct a
     char hash_str[SHA256_DIGEST_SIZE * 2 + 1];
     hash_str[SHA256_DIGEST_SIZE * 2] = '\0';
 
-    pr_info("dbg: cert_size=%u nkeys=%zu k0_size=%u k0_hash=%s", certificate_size, (size_t)ARRAY_SIZE(apk_sign_keys), apk_sign_keys[0].size, apk_sign_keys[0].sha256);
     bin2hex(hash_str, digest, SHA256_DIGEST_SIZE);
     pr_info("sha256: %s\n", hash_str);
 
@@ -342,7 +341,7 @@ static __always_inline bool check_v2_signature(char *path, struct apk_sign_match
         if (id == 0x7109871au) {
             v2_signing_blocks++;
             v2_signing_valid = check_block(fp, &pos, pair_end, match);
-        } else if (id != 0x42726577u) { // APK verity padding
+        } else if (id != 0x42726577u && id != 0xf05368c0u && id != 0x1b93ad61u) { // padding / v3 / v4
             // https://cs.android.com/android/platform/superproject/+/android-latest-release:tools/apksig/src/main/java/com/android/apksig/internal/apk/ApkSigningBlockUtils.java;l=102;drc=ebe4dfd4fd6550c949a6c7c2427484bf5e96500b
 #ifdef CONFIG_KSU_DEBUG
             pr_info("Unexpected signature block id: 0x%08x\n", id);
