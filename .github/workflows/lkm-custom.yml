@@ -1,0 +1,24 @@
+name: LKM custom
+on:
+  workflow_dispatch:
+    inputs:
+      kmi:
+        description: KMI
+        required: true
+        default: android14-6.1
+      size2:
+        description: expected_size2
+        required: true
+        default: '0x37b'
+      hash2:
+        description: expected_hash2
+        required: true
+        default: '32db3cdf2ac0eff19dcee6e9890dbc59ced1376261fff228071075c9ba9e1e3a'
+jobs:
+  build:
+    uses: ./.github/workflows/ddk-lkm.yml
+    with:
+      kmi: ${{ inputs.kmi }}
+      expected_size2: ${{ inputs.size2 }}
+      expected_hash2: ${{ inputs.hash2 }}
+      second_signature_release: '1'
