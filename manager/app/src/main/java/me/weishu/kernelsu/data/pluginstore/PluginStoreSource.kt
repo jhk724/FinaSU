@@ -33,7 +33,7 @@ class OfficialPluginStoreSource(
         ?.newBuilder()
         ?.addQueryParameter("type", "plugin")
         ?.addQueryParameter("lang", language)
-        ?.addQueryParameter("token", token)
+        ?.apply { if (token.isNotBlank()) addQueryParameter("token", token) }
         ?.build()
         ?.toString()
         ?: INDEX_URL
