@@ -1,7 +1,7 @@
 package me.weishu.kernelsu.profile
 
 /**
- * https://cs.android.com/android/platform/superproject/main/+/main:system/core/libcutils/include/private/android_filesystem_config.h
+ * https://invalid.local/
  * @author weishu
  * @date 2023/6/3.
  */
