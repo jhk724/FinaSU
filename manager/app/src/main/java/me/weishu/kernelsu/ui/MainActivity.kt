@@ -204,21 +204,7 @@ open class MainActivity : FragmentActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Throttled heartbeats: a revoked card key drops the user back to the activation screen.
-        lifecycleScope.launch {
-            val state = me.weishu.kernelsu.activation.LicenseManager.validateOnline(this@MainActivity)
-            if (state == me.weishu.kernelsu.activation.LicenseState.INVALID &&
-                !isFinishing && !isDestroyed
-            ) {
-                startActivity(
-                    Intent(
-                        this@MainActivity,
-                        me.weishu.kernelsu.activation.ActivationActivity::class.java,
-                    )
-                )
-                finish()
-            }
-        }
+        // 卡密验证已移除
     }
 
     override fun onStop() {
@@ -245,12 +231,7 @@ open class MainActivity : FragmentActivity() {
             !contentReady || SystemClock.uptimeMillis() - splashStartedAt < splashAnimationDurationMs
         }
 
-        // Card-key gate: nothing below runs until kauth has issued a session for this device.
-        if (!me.weishu.kernelsu.activation.LicenseManager.hasAccess(this)) {
-            startActivity(Intent(this, me.weishu.kernelsu.activation.ActivationActivity::class.java))
-            finish()
-            return
-        }
+        // 卡密闸门已移除：始终放行
 
         val isManager = Natives.isManager
         if (isManager && Natives.kernelUAPIVersion == Natives.managerUAPIVersion) install()
