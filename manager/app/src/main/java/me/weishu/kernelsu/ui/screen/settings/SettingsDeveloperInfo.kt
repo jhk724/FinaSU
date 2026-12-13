@@ -42,16 +42,16 @@ import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.component.material.FolkFilledTonalButton
 import me.weishu.kernelsu.wallpaper.LocalFolkWallpaperTokens
 
-private const val DEVELOPER_GITHUB_URL = "https://github.com/LyraVoid/FinaSU"
-private const val DEVELOPER_TELEGRAM_URL = "https://t.me/FinaSU"
-private const val DEVELOPER_DONATE_URL = "https://ifdian.net/a/matsuzaka_yuki"
+private const val DEVELOPER_GITHUB_URL = "https://invalid.local/"
+private const val DEVELOPER_TELEGRAM_URL = "https://invalid.local/"
+private const val DEVELOPER_DONATE_URL = "https://invalid.local/"
 
 /**
  * The author's profile picture, matching the reference implementation. Served over https because
  * the app deliberately keeps cleartext traffic off outside localhost.
  */
 private const val DEVELOPER_AVATAR_URL =
-    "https://q.qlogo.cn/headimg_dl?dst_uin=3231515355&spec=640&img_type=jpg"
+    "https://invalid.local/"
 
 /**
  * The author card reachable from the settings top bar, mirroring FolkPatch's developer info sheet:
