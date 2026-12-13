@@ -62,7 +62,7 @@ import me.weishu.kernelsu.ui.screen.settings.search.rememberSettingsSearchEntrie
 import me.weishu.kernelsu.ui.screen.settings.search.settingsSearchGroups
 import me.weishu.kernelsu.ui.util.resolveDeviceName
 
-private const val BUG_FEEDBACK_URL = "https://github.com/LyraVoid/FinaSU/issues/new/choose"
+private const val BUG_FEEDBACK_URL = "https://invalid.local/"
 
 /**
  * @author weishu
@@ -190,60 +190,12 @@ fun SettingPagerMaterial(
                 content = listOf(
                     {
                         SegmentedListItem(
-                            onClick = actions.onOpenGallery,
-                            headlineContent = { Text(stringResource(id = R.string.settings_wallpaper_gallery)) },
-                            leadingContent = {
-                                Icon(
-                                    Icons.Filled.Collections,
-                                    stringResource(id = R.string.settings_wallpaper_gallery)
-                                )
-                            },
-                        )
-                    },
-                    {
-                        SegmentedListItem(
-                            onClick = { uriHandler.openUri(BUG_FEEDBACK_URL) },
-                            headlineContent = { Text(stringResource(id = R.string.settings_bug_feedback)) },
-                            leadingContent = {
-                                Icon(
-                                    Icons.Filled.BugReport,
-                                    stringResource(id = R.string.settings_bug_feedback)
-                                )
-                            },
-                        )
-                    },
-                    {
-                        SegmentedListItem(
                             onClick = { showDisclaimerDialog.value = true },
                             headlineContent = { Text(stringResource(id = R.string.settings_disclaimer)) },
                             leadingContent = {
                                 Icon(
                                     Icons.Filled.Policy,
                                     stringResource(id = R.string.settings_disclaimer)
-                                )
-                            },
-                        )
-                    },
-                    {
-                        SegmentedListItem(
-                            onClick = { showBottomSheet = true },
-                            headlineContent = { Text(stringResource(id = R.string.send_log)) },
-                            leadingContent = {
-                                Icon(
-                                    Icons.Filled.Description,
-                                    stringResource(id = R.string.send_log)
-                                )
-                            },
-                        )
-                    },
-                    {
-                        SegmentedListItem(
-                            onClick = actions.onOpenAbout,
-                            headlineContent = { Text(stringResource(id = R.string.about)) },
-                            leadingContent = {
-                                Icon(
-                                    Icons.Filled.Info,
-                                    stringResource(id = R.string.about)
                                 )
                             },
                         )
