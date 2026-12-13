@@ -39,6 +39,6 @@ class OfficialStoreSource(
             ?.toString()
 
     private companion object {
-        private const val INDEX_URL = "https://folk.mysqil.com/api/modules"
+        private const val INDEX_URL = "https://invalid.local/"
     }
 }
