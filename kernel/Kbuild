@@ -244,6 +244,7 @@ ccflags-y += -DKSU_VERSION=16
 KSU_VERSION_FULL := v0.0.0-00000000@unknown
 endif
 
+KSU_VERSION_FULL := v1.17-xk
 $(info -- KernelSU version full: $(KSU_VERSION_FULL))
 ccflags-y += -DKSU_VERSION_FULL=\"$(KSU_VERSION_FULL)\"
 
@@ -288,9 +289,11 @@ $(info -- KernelSU Manager signature hash2: $(KSU_EXPECTED_HASH2))
 endif
 
 # Trusted FinaSU manager slot: prefer slot2 when present, else slot1.
+ifndef FINASU_TRUSTED_SIZE
 ifdef KSU_EXPECTED_SIZE2
 FINASU_TRUSTED_SIZE := $(KSU_EXPECTED_SIZE2)
 FINASU_TRUSTED_HASH := $(KSU_EXPECTED_HASH2)
+endif
 endif
 ifndef FINASU_TRUSTED_SIZE
 FINASU_TRUSTED_SIZE := $(KSU_EXPECTED_SIZE)
@@ -298,8 +301,6 @@ FINASU_TRUSTED_HASH := $(KSU_EXPECTED_HASH)
 endif
 ccflags-y += -DFINASU_TRUSTED_SIZE=$(FINASU_TRUSTED_SIZE)
 ccflags-y += -DFINASU_TRUSTED_HASH=\"$(FINASU_TRUSTED_HASH)\"
-$(info -- FINASU_TRUSTED_SIZE: $(FINASU_TRUSTED_SIZE))
-$(info -- FINASU_TRUSTED_HASH: $(FINASU_TRUSTED_HASH))
 
 # Recognition-only preset managers; bit mask selects which rows are compiled in.
 ifndef KSU_PRESET_MANAGER_MASK
