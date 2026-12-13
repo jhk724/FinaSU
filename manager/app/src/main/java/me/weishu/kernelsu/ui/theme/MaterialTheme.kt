@@ -1,16 +1,21 @@
 package me.weishu.kernelsu.ui.theme
 
 import android.app.Activity
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.RippleConfiguration
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
@@ -179,8 +184,36 @@ fun MaterialKernelSUTheme(
                 LocalFolkWallpaperTokens provides wallpaperTokens,
             ) {
                 if (preview == null) MonetColorsProvider.UpdateCss(colorScheme)
-                content()
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(brandBackgroundBrush(darkTheme)),
+                ) {
+                    content()
+                }
             }
         }
+    )
+}
+
+/**
+ * 秋叶SU 品牌背景：深色走「午夜蓝紫」，浅色走「极光紫粉青」。
+ * 返回的 Brush 铺满整屏，卡片半透明后能透出这层颜色。
+ */
+internal fun brandBackgroundBrush(dark: Boolean): Brush = if (dark) {
+    Brush.linearGradient(
+        colors = listOf(
+            Color(0xFF12203A),
+            Color(0xFF0A0D12),
+            Color(0xFF1B1030),
+        ),
+    )
+} else {
+    Brush.linearGradient(
+        colors = listOf(
+            Color(0xFFEAF1FF),
+            Color(0xFFFDF3FA),
+            Color(0xFFE9FBF3),
+        ),
     )
 }
