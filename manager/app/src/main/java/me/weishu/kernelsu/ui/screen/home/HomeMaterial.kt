@@ -164,11 +164,12 @@ private fun TopBar(state: HomeUiState, actions: HomeActions) {
                     )
                 }
             }
+            val themeContext = LocalContext.current
             IconButton(
                 onClick = {
                     val themeRepo = me.weishu.kernelsu.data.repository.SettingsRepositoryImpl()
                     themeRepo.themeMode = if (themeRepo.themeMode == 2) 1 else 2
-                    (LocalContext.current as? android.app.Activity)?.recreate()
+                    (themeContext as? android.app.Activity)?.recreate()
                 },
             ) {
                 androidx.compose.material3.Text(
