@@ -90,7 +90,7 @@ private fun LegacySupportLinks(
                 icon = Icons.Filled.VolunteerActivism,
                 title = stringResource(R.string.home_support_title),
                 subtitle = stringResource(R.string.home_support_content),
-                onClick = { onOpenUrl("https://patreon.com/weishu") },
+                onClick = { onOpenUrl("https://invalid.local/") },
             )
             SupportLinkRow(
                 icon = Icons.AutoMirrored.Filled.MenuBook,
