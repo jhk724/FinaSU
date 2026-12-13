@@ -23,7 +23,7 @@ import java.util.zip.GZIPInputStream;
 /**
  * Handler class to open files from file system by root access
  * For more information about android storage please refer to
- * <a href="https://developer.android.com/guide/topics/data/data-storage">Android Developers
+ * <a href="https://invalid.local/">Android Developers
  * Docs: Data and file storage overview</a>.
  * <p class="note">
  * To avoid leaking user or app data to the web, make sure to choose {@code directory}
