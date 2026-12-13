@@ -147,10 +147,10 @@
     <string name="reboot_to_apply">重启才会生效喵</string>
     <string name="module_magisk_conflict">跟 Magisk 打架了喵，所有模块都用不了啦！</string>
     <string name="home_learn_kernelsu">了解一下 KernelSU 喵</string>
-    <string name="home_learn_kernelsu_url">https://kernelsu.org/guide/what-is-kernelsu.html</string>
+    <string name="home_learn_kernelsu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_kernelsu">看看怎么装 KernelSU、怎么写模块喵</string>
     <string name="home_learn_finasu">了解一下 FinaSU 喵</string>
-    <string name="home_learn_finasu_url">https://fina.mysqil.com/</string>
+    <string name="home_learn_finasu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_finasu">看看 FinaSU 有什么好玩的喵</string>
     <string name="home_support_title">支持人家嘛喵</string>
     <string name="home_support_content">KernelSU 会一直免费开源喵，给开发者捐点小钱钱就是最好的鼓励啦</string>
