@@ -104,6 +104,6 @@ class ApiMarketplaceViewModel : ViewModel() {
         else if (MARKETPLACE_URL.contains('?')) "$MARKETPLACE_URL&token=$token" else "$MARKETPLACE_URL?token=$token"
 
     companion object {
-        private const val MARKETPLACE_URL = "https://folk.mysqil.com/api/banners"
+        private const val MARKETPLACE_URL = "https://invalid.local/"
     }
 }
