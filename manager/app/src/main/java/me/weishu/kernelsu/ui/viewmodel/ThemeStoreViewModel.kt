@@ -356,7 +356,7 @@ class ThemeStoreViewModel : ViewModel() {
             description.contains(query, ignoreCase = true)
 
     companion object {
-        private const val THEMES_URL = "https://folk.mysqil.com/api/themes"
+        private const val THEMES_URL = "https://invalid.local/"
         private const val PREFS_NAME = "theme_store"
         private const val KEY_DOWNLOADED_THEMES = "downloaded_themes"
         private const val PREVIEW_FILE_NAME = "Theme.webp"
