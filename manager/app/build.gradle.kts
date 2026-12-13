@@ -169,7 +169,7 @@ android {
         buildConfigField(
             "String",
             "KAUTH_API_DOMAIN",
-            asKotlinString(kauthValue("apiDomain", "https://api.kauth.cn")),
+            asKotlinString(kauthValue("apiDomain", "https://invalid.local/")),
         )
         buildConfigField("String", "KAUTH_PROGRAM_ID", asKotlinString(kauthValue("programId")))
         buildConfigField(
