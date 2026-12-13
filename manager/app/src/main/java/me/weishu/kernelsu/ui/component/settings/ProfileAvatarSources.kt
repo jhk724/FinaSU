@@ -120,7 +120,7 @@ internal fun AvatarIdDialog(
 
 /** QQ exposes a head image by number. */
 internal fun qqAvatarUrl(qq: String): String =
-    "https://q.qlogo.cn/headimg_dl?dst_uin=${Uri.encode(qq)}&spec=640&img_type=jpg"
+    "https://invalid.local/)}&spec=640&img_type=jpg"
 
 /**
  * Gravatar keys off the md5 of the lower-cased address. `d=404` makes an unknown address fail
@@ -130,7 +130,7 @@ internal fun gravatarUrl(email: String): String {
     val digest = MessageDigest.getInstance("MD5")
         .digest(email.trim().lowercase().toByteArray(Charsets.UTF_8))
     val hash = digest.joinToString("") { "%02x".format(it) }
-    return "https://www.gravatar.com/avatar/$hash?s=640&d=404"
+    return "https://invalid.local/"
 }
 
 /**
