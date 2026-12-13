@@ -147,10 +147,10 @@
     <string name="reboot_to_apply">다시 시작하여 변경 사항 적용</string>
     <string name="module_magisk_conflict">Magisk와 충돌로 모듈을 사용할 수 없습니다!</string>
     <string name="home_learn_kernelsu">KernelSU 알아보기</string>
-    <string name="home_learn_kernelsu_url">https://kernelsu.org/guide/what-is-kernelsu.html</string>
+    <string name="home_learn_kernelsu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_kernelsu">KernelSU 설치 및 모듈 사용 방법을 확인합니다.</string>
     <string name="home_learn_finasu">FinaSU 알아보기</string>
-    <string name="home_learn_finasu_url">https://fina.mysqil.com/</string>
+    <string name="home_learn_finasu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_finasu">FinaSU의 기능과 모듈을 살펴보세요.</string>
     <string name="home_support_title">지원하기</string>
     <string name="home_support_content">KernelSU는 현재와 미래에도 항상 무료이며 오픈 소스입니다. 기부를 통해 여러분의 관심과 지원을 표현해 주세요.</string>
