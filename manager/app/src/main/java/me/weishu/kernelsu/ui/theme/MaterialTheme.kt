@@ -141,8 +141,26 @@ fun MaterialKernelSUTheme(
     }
     val fontFamily = preview?.fontFamily ?: configuredFontFamily
 
+    // 玻璃质感：把各类 surface 容器做成半透明，透出底下的壁纸/渐变
+    val glassScheme = animatedColorScheme.let { cs ->
+        val a = if (darkTheme) 1f else 1f
+        val s0 = if (darkTheme) 0.58f else 0.86f
+        val s1 = if (darkTheme) 0.62f else 0.89f
+        val s2 = if (darkTheme) 0.68f else 0.92f
+        val s3 = if (darkTheme) 0.74f else 0.94f
+        val s4 = if (darkTheme) 0.80f else 0.96f
+        cs.copy(
+            surface = cs.surface.copy(alpha = if (darkTheme) 0.80f else 0.95f),
+            surfaceContainerLowest = cs.surfaceContainerLowest.copy(alpha = s0 * a),
+            surfaceContainerLow = cs.surfaceContainerLow.copy(alpha = s1 * a),
+            surfaceContainer = cs.surfaceContainer.copy(alpha = s2 * a),
+            surfaceContainerHigh = cs.surfaceContainerHigh.copy(alpha = s3 * a),
+            surfaceContainerHighest = cs.surfaceContainerHighest.copy(alpha = s4 * a),
+        )
+    }
+
     MaterialExpressiveTheme(
-        colorScheme = animatedColorScheme,
+        colorScheme = glassScheme,
         motionScheme = MotionScheme.expressive(),
         typography = remember(fontFamily) { getTypography(fontFamily) },
         shapes = FolkShape.materialShapes,
