@@ -534,20 +534,8 @@ open class MainActivity : FragmentActivity() {
                     val prefs = remember {
                         ksuApp.getSharedPreferences("settings", Context.MODE_PRIVATE)
                     }
-                    var showFirstRunGuide by rememberSaveable {
-                        mutableStateOf(
-                            savedInstanceState == null &&
-                                !prefs.getBoolean("first_run_guide_done", false),
-                        )
-                    }
-                    if (showFirstRunGuide) {
-                        FirstRunGuide(
-                            onDismiss = {
-                                prefs.edit().putBoolean("first_run_guide_done", true).apply()
-                                showFirstRunGuide = false
-                            },
-                        )
-                    }
+                    // 内置新手引导已关闭，改用品牌欢迎弹窗
+                    val showFirstRunGuide = false
                     }
                     SideEffect { contentReady = true }
                     AuthenticationHost(authenticationSession)
