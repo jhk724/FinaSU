@@ -147,10 +147,10 @@
     <string name="reboot_to_apply">重生生效</string>
     <string name="module_magisk_conflict">因与 Magisk 有冲突，所有模组不可用！</string>
     <string name="home_learn_kernelsu">了解 KernelSU</string>
-    <string name="home_learn_kernelsu_url">https://kernelsu.org/zh_CN/guide/what-is-kernelsu.html</string>
+    <string name="home_learn_kernelsu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_kernelsu">了解如何合成 KernelSU 以及如何开发模组</string>
     <string name="home_learn_finasu">了解 FinaSU</string>
-    <string name="home_learn_finasu_url">https://fina.mysqil.com/</string>
+    <string name="home_learn_finasu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_finasu">了解如何合成 FinaSU 以及如何开发模组</string>
     <string name="home_support_title">给绿宝石</string>
     <string name="home_support_content">KernelSU 永远免费开源，往合成台投喂绿宝石就是最好的支持</string>
