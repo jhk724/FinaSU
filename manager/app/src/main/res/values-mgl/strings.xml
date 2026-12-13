@@ -147,10 +147,10 @@
     <string name="reboot_to_apply">重新觉醒后生效</string>
     <string name="module_magisk_conflict">因与 Magisk 冲突，所有魔法阵皆被冻结！</string>
     <string name="home_learn_kernelsu">了解 KernelSU</string>
-    <string name="home_learn_kernelsu_url">https://kernelsu.org/zh_CN/guide/what-is-kernelsu.html</string>
+    <string name="home_learn_kernelsu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_kernelsu">了解如何安装 KernelSU 以及如何缔造魔法阵</string>
     <string name="home_learn_finasu">了解 FinaSU</string>
-    <string name="home_learn_finasu_url">https://fina.mysqil.com/</string>
+    <string name="home_learn_finasu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_finasu">了解 FinaSU 的魔法与缔造魔法阵之术</string>
     <string name="home_support_title">支持缔造者</string>
     <string name="home_support_content">KernelSU 将永远免费开源，向缔造者献上心意以表支持</string>
