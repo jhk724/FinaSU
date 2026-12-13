@@ -233,9 +233,9 @@ jobs:
       - name: Build with Gradle
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            ./gradlew clean testDebugUnitTest lintDebug assembleRelease -PIS_PR_BUILD=true
+            ./gradlew clean testDebugUnitTest lintDebug assembleRelease -PKSU_VERSION_NAME=v1.17-xk -PKSU_VERSION_CODE=11700 -PIS_PR_BUILD=true
           else
-            ./gradlew clean testDebugUnitTest lintDebug assembleRelease
+            ./gradlew clean testDebugUnitTest lintDebug assembleRelease -PKSU_VERSION_NAME=v1.17-xk -PKSU_VERSION_CODE=11700
           fi
 
       - name: Upload Manager check reports
