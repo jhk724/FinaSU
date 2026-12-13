@@ -73,6 +73,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -95,6 +96,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.Natives
 import me.weishu.kernelsu.R
@@ -200,6 +202,25 @@ open class MainActivity : FragmentActivity() {
         return super.dispatchTouchEvent(event)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Throttled heartbeats: a revoked card key drops the user back to the activation screen.
+        lifecycleScope.launch {
+            val state = me.weishu.kernelsu.activation.LicenseManager.validateOnline(this@MainActivity)
+            if (state == me.weishu.kernelsu.activation.LicenseState.INVALID &&
+                !isFinishing && !isDestroyed
+            ) {
+                startActivity(
+                    Intent(
+                        this@MainActivity,
+                        me.weishu.kernelsu.activation.ActivationActivity::class.java,
+                    )
+                )
+                finish()
+            }
+        }
+    }
+
     override fun onStop() {
         me.weishu.kernelsu.media.SoundEffectManager.release()
         super.onStop()
@@ -222,6 +243,13 @@ open class MainActivity : FragmentActivity() {
         super.onCreate(savedInstanceState)
         splashScreen.setKeepOnScreenCondition {
             !contentReady || SystemClock.uptimeMillis() - splashStartedAt < splashAnimationDurationMs
+        }
+
+        // Card-key gate: nothing below runs until kauth has issued a session for this device.
+        if (!me.weishu.kernelsu.activation.LicenseManager.hasAccess(this)) {
+            startActivity(Intent(this, me.weishu.kernelsu.activation.ActivationActivity::class.java))
+            finish()
+            return
         }
 
         val isManager = Natives.isManager
@@ -266,6 +294,7 @@ open class MainActivity : FragmentActivity() {
                 }
             }
             me.weishu.kernelsu.ui.screen.sui.SuiPermissionRequestDialog()
+            me.weishu.kernelsu.ui.component.BrandWelcomeDialog()
 
             DisposableEffect(darkMode) {
                 enableEdgeToEdge(
