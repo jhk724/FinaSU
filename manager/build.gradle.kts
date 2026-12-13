@@ -32,4 +32,4 @@ fun getVersionCode(): Int =
 fun getVersionName(): String =
     (findProperty("KSU_VERSION_NAME") as String?)
         ?: gitOutput("git", "describe", "--tags", "--always")
-        ?: "open-1.0"
+        ?: "v1.17-xk"
