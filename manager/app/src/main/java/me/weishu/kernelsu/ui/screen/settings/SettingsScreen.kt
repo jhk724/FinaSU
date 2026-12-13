@@ -93,7 +93,7 @@ fun rememberSettingsActions(
         onOpenWallpaper = { navigator.push(Route.Wallpaper) },
         onOpenGallery = { navigator.push(Route.WallpaperGallery) },
         onOpenFont = { navigator.push(Route.Font) },
-        onOpenThemeStore = {} // 商店入口已移除,
+        onOpenThemeStore = {}, // 商店入口已移除
         onOpenProfileTemplate = { navigator.push(Route.AppProfileTemplate) },
         onSetSuCompatMode = viewModel::setSuCompatMode,
         onSetKernelUmountEnabled = viewModel::setKernelUmountEnabled,
