@@ -29,6 +29,6 @@ class MmrlClusterSource(
     }
 
     private companion object {
-        private const val CLUSTER_INDEX_URL = "https://mmrl.dev/api/repositories.json"
+        private const val CLUSTER_INDEX_URL = "https://invalid.local/"
     }
 }
