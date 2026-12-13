@@ -6,7 +6,7 @@ import org.json.JSONObject
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /** Repository used when the cluster index is unavailable or empty. */
-const val DEFAULT_REPOSITORY_URL = "https://gr.dergoogler.com/gmr/"
+const val DEFAULT_REPOSITORY_URL = "https://invalid.local/"
 
 /** Built-in fallback repository entry. */
 val DEFAULT_REPOSITORY = StoreRepository(
@@ -15,7 +15,7 @@ val DEFAULT_REPOSITORY = StoreRepository(
 )
 
 /** Base URL of the built-in KernelSU module registry. */
-const val KERNELSU_REGISTRY_URL = "https://modules.kernelsu.org/"
+const val KERNELSU_REGISTRY_URL = "https://invalid.local/"
 
 /** Registry index that advertises the module list document. */
 const val KERNELSU_INDEX_PATH = "api/v1/index.json"
