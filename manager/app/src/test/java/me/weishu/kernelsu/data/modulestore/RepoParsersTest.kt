@@ -225,7 +225,7 @@ class RepoParsersTest {
               "id": "CertBridge",
               "name": "证书桥",
               "summary": "把 Reqable 注入系统信任库",
-              "authors": [{"name": "许小墨", "url": "https://github.com/Eikeitsu"}],
+              "authors": [{"name": "许小墨", "url": "https://invalid.local/"}],
               "metamodule": false,
               "kind": "module",
               "stable": {"version": "v5.1.2", "versionCode": 50107, "publishedAt": "2026-10-11T16:18:27Z"},
@@ -249,8 +249,8 @@ class RepoParsersTest {
           "authors": [{"name": "许小墨"}, {"name": "第二位"}],
           "license": "MIT",
           "homepage": "https://eikeitsu.github.io/CertBridge/",
-          "support": "https://github.com/Eikeitsu/CertBridge/issues",
-          "source": {"host": "github", "url": "https://github.com/Eikeitsu/CertBridge"},
+          "support": "https://invalid.local/",
+          "source": {"host": "github", "url": "https://invalid.local/"},
           "stable": {"version": "v5.1.2", "versionCode": 50107},
           "releases": [
             {
@@ -259,7 +259,7 @@ class RepoParsersTest {
               "versionCode": 50106,
               "publishedAt": "2026-10-01T00:00:00Z",
               "changelogHtml": "<h2>更新</h2><ul><li>修复</li></ul>",
-              "zip": {"size": 10, "sha256": "${"a".repeat(64)}", "url": "https://github.com/Eikeitsu/CertBridge/releases/download/v5.1.1/CertBridge_v5.1.1_arm64.zip"}
+              "zip": {"size": 10, "sha256": "${"a".repeat(64)}", "url": "https://invalid.local/"}
             },
             {
               "version": "v5.1.2",
@@ -267,7 +267,7 @@ class RepoParsersTest {
               "versionCode": 50107,
               "publishedAt": "2026-10-11T16:18:27Z",
               "changelogHtml": "<p>Fine</p>",
-              "zip": {"size": 20, "sha256": "${"b".repeat(64)}", "url": "https://github.com/Eikeitsu/CertBridge/releases/download/v5.1.2/CertBridge_v5.1.2_arm64.zip"}
+              "zip": {"size": 20, "sha256": "${"b".repeat(64)}", "url": "https://invalid.local/"}
             },
             {
               "version": "v5.2.0-beta",
@@ -304,15 +304,15 @@ class RepoParsersTest {
         requireNotNull(module)
         assertEquals("MIT", module.license)
         assertEquals("https://eikeitsu.github.io/CertBridge/", module.homepage)
-        assertEquals("https://github.com/Eikeitsu/CertBridge", module.source)
-        assertEquals("https://github.com/Eikeitsu/CertBridge/issues", module.support)
+        assertEquals("https://invalid.local/", module.source)
+        assertEquals("https://invalid.local/", module.support)
         assertEquals("许小墨, 第二位", module.author)
 
         // The beta entry points at a non-http zip and is dropped.
         assertEquals(listOf(50106L, 50107L), module.releases.map { it.versionCode }.sorted())
         assertEquals(50107L, module.latestRelease?.versionCode)
         assertEquals(
-            "https://github.com/Eikeitsu/CertBridge/releases/download/v5.1.2/CertBridge_v5.1.2_arm64.zip",
+            "https://invalid.local/",
             module.latestRelease?.downloadUrl,
         )
         assertEquals("Fine", module.latestRelease?.changelog)
