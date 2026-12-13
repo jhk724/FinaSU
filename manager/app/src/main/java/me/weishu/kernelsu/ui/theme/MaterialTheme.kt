@@ -203,9 +203,9 @@ fun MaterialKernelSUTheme(
 internal fun brandBackgroundBrush(dark: Boolean): Brush = if (dark) {
     Brush.linearGradient(
         colors = listOf(
-            Color(0xFF12203A),
-            Color(0xFF0A0D12),
-            Color(0xFF1B1030),
+            Color(0xFF23385F),
+            Color(0xFF141B2E),
+            Color(0xFF2E1B47),
         ),
     )
 } else {
