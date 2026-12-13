@@ -99,7 +99,7 @@ class SettingsRepositoryImpl : SettingsRepository {
         set(value) = prefs.edit { putInt("color_mode", value) }
 
     override var keyColor: Int
-        get() = prefs.getInt("key_color", 0)
+        get() = prefs.getInt("key_color", 0xFF6FB4FF.toInt()) // 秋叶SU 品牌主色（蓝）
         set(value) = prefs.edit { putInt("key_color", value) }
 
     override var colorStyle: String
@@ -111,7 +111,7 @@ class SettingsRepositoryImpl : SettingsRepository {
         set(value) = prefs.edit { putString("color_spec", value) }
 
     override var useSystemDynamicColor: Boolean
-        get() = prefs.getBoolean("use_system_dynamic_color", keyColor == 0)
+        get() = prefs.getBoolean("use_system_dynamic_color", false) // 关闭系统动态取色
         set(value) = prefs.edit { putBoolean("use_system_dynamic_color", value) }
 
     override var colorGenerationMode: String
