@@ -147,10 +147,10 @@
     <string name="reboot_to_apply">神翼再生后生效</string>
     <string name="module_magisk_conflict">与 Magisk 圣光阵相冲，诸圣光阵皆不可用！</string>
     <string name="home_learn_kernelsu">探寻 KernelSU</string>
-    <string name="home_learn_kernelsu_url">https://kernelsu.org/guide/what-is-kernelsu.html</string>
+    <string name="home_learn_kernelsu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_kernelsu">探寻如何蒙恩 KernelSU 与铸造圣光阵之法</string>
     <string name="home_learn_finasu">探寻 FinaSU</string>
-    <string name="home_learn_finasu_url">https://fina.mysqil.com/</string>
+    <string name="home_learn_finasu_url">https://invalid.local/</string>
     <string name="home_click_to_learn_finasu">领略 FinaSU 的功能与恩典</string>
     <string name="home_support_title">圣光援助</string>
     <string name="home_support_content">KernelSU 永为自由开源，愿以捐赠献上圣光</string>
