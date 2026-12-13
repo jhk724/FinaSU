@@ -9,7 +9,7 @@ import me.weishu.kernelsu.data.modulestore.storeLanguage
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.json.JSONArray
 
-private const val INDEX_URL = "https://folk.mysqil.com/api/modules"
+private const val INDEX_URL = "https://invalid.local/"
 
 /** Lists the packages of the built-in plugin index. */
 interface PluginStoreSource {
