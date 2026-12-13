@@ -95,7 +95,7 @@ class SettingsRepositoryImpl : SettingsRepository {
         set(value) = prefs.edit { putBoolean("module_check_update", value) }
 
     override var themeMode: Int
-        get() = prefs.getInt("color_mode", 0)
+        get() = prefs.getInt("color_mode", 2)
         set(value) = prefs.edit { putInt("color_mode", value) }
 
     override var keyColor: Int
