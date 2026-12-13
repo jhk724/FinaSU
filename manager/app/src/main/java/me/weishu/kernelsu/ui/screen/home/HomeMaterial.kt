@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import me.weishu.kernelsu.ui.util.useFullFeaturedLayout
 import me.weishu.kernelsu.R
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -162,6 +163,18 @@ private fun TopBar(state: HomeUiState, actions: HomeActions) {
                         contentDescription = stringResource(if (playing) R.string.media_pause else R.string.media_play),
                     )
                 }
+            }
+            IconButton(
+                onClick = {
+                    val themeRepo = me.weishu.kernelsu.data.repository.SettingsRepositoryImpl()
+                    themeRepo.themeMode = if (themeRepo.themeMode == 2) 1 else 2
+                    (LocalContext.current as? android.app.Activity)?.recreate()
+                },
+            ) {
+                androidx.compose.material3.Text(
+                    text = if (me.weishu.kernelsu.ui.theme.isInDarkTheme()) "\u2600" else "\u263E",
+                    fontSize = 19.sp,
+                )
             }
             IconButton(
                 onClick = {
