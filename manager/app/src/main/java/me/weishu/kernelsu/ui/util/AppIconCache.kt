@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap
 /**
  * Remap the uid to the non-profile user possible to avoid SecurityException
  * when loading icons for cross-profileGroup apps.
- * See: https://github.com/zhanghai/AppIconLoader/issues/3
+ * See: https://invalid.local/
  */
 fun ApplicationInfo.withMainUserUid(context: Context): ApplicationInfo {
     val mainUserId = getMainUserId(context)
